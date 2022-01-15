@@ -1,6 +1,3 @@
-provider "aws" {
-  region = var.region
-}
 /*
 resource "aws_key_pair" "jch_key" {
   key_name   = var.key

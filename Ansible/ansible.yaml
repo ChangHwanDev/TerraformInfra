@@ -16,8 +16,8 @@
                                   Allow from all
                           </Proxy>
 
-                          ProxyPass / http://explorer-nlb-57f6d2687c52c50a.elb.ap-northeast-2.amazonaws.com/
-                          ProxyPassReverse / http://explorer-nlb-57f6d2687c52c50a.elb.ap-northeast-2.amazonaws.com/
+                          ProxyPass / http://{{ nlb_dns }}/
+                          ProxyPassReverse / http://{{ nlb_dns }}/
                     state: present
           - name: proxy module start #프록시 시작 
             shell:
@@ -160,7 +160,7 @@
             ignore_errors: yes
           - name: modifying db code
             shell:
-                    cmd: sed -i "s/\[Change Me\]:3306/petclinic.chwrest56xbb.ap-northeast-2.rds.amazonaws.com:63306/g" /home/bespin/petclinic_btc/pom.xml
+                    cmd: sed -i "s/\[Change Me\]:3306/{{ db_endpoint }}:63306/g" /home/bespin/petclinic_btc/pom.xml
                     warn: false
           - name: build web app
             command:
